@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz App</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#36d1dc,#5b86e5);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.quiz-container{
+    background:white;
+    width:500px;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+.option{
+    display:block;
+    width:100%;
+    margin:10px 0;
+    padding:12px;
+    border:none;
+    border-radius:5px;
+    background:green;
+    cursor:pointer;
+    text-align:left;
+}
+
+.option:hover{
+    background:#ddd;
+}
+
+button{
+    padding:12px 20px;
+    margin-top:15px;
+    border:none;
+    background:#5b86e5;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+#result{
+    font-size:22px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+    <h2 id="question">Question</h2>
+
+    <div id="options"></div>
+
+    <button onclick="nextQuestion()">
+        Next Question
+    </button>
+
+</div>
+
+<script>
+
+const quizData = [
+
+{
+question:"What does HTML stand for?",
+options:[
+"Hyper Text Markup Language",
+"High Text Machine Language",
+"Home Tool Markup Language",
+"Hyperlinks Text Mark Language"
+],
+answer:"Hyper Text Markup Language"
+},
+
+{
+question:"Which language is used for styling web pages?",
+options:["Java","Python","CSS","C++"],
+answer:"CSS"
+},
+
+{
+question:"Which language is used for web interactivity?",
+options:["JavaScript","C","SQL","PHP"],
+answer:"JavaScript"
+},
+
+{
+question:"Which tag creates a heading in HTML?",
+options:["<div>","<p>","<h1>","<span>"],
+answer:"<h1>"
+}
+
+];
+
+let currentQuestion = 0;
+let score = 0;
+let selectedAnswer = "";
+
+function loadQuestion(){
+
+const question =
+document.getElementById("question");
+
+const options =
+document.getElementById("options");
+
+question.innerText =
+quizData[currentQuestion].question;
+
+options.innerHTML = "";
+
+quizData[currentQuestion].options.forEach(option=>{
+
+const btn =
+document.createElement("button");
+
+btn.classList.add("option");
+
+btn.innerText = option;
+
+btn.onclick = () =>{
+selectedAnswer = option;
+};
+
+options.appendChild(btn);
+
+});
+}
+
+function nextQuestion(){
+
+if(selectedAnswer ===
+quizData[currentQuestion].answer){
+
+score++;
+}
+
+selectedAnswer = "";
+
+currentQuestion++;
+
+if(currentQuestion < quizData.length){
+
+loadQuestion();
+
+}else{
+
+document.querySelector(".quiz-container").innerHTML = `
+<div id="result">
+<h2>Quiz Completed!</h2>
+<p>Your Score: ${score} / ${quizData.length}</p>
+<button onclick="location.reload()">
+Restart Quiz
+</button>
+</div>
+`;
+
+}
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
